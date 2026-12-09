@@ -1,4 +1,3 @@
-
 const express = require("express");
 const app = express();
 
@@ -9,12 +8,7 @@ app.get("/", (req, res) => {
 });
 
 app.get("/api/networks", (req, res) => {
-  res.json([
-    "MTN",
-    "Airtel",
-    "Glo",
-    "9mobile"
-  ]);
+  res.json(["MTN", "Airtel", "Glo", "9mobile"]);
 });
 
 const PORT = process.env.PORT || 3000;
