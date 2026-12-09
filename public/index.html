@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAY DATA | Buy Data Easily</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f6ff;
+      color: #172b4d;
+    }
+    header {
+      background: #1264d8;
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 30px; }
+    header p { margin-bottom: 0; }
+    main {
+      max-width: 520px;
+      margin: 25px auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px #dce5f5;
+    }
+    h2 { color: #1264d8; }
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      font-weight: bold;
+    }
+    select, input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 9px;
+      background: #1264d8;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>RAY DATA</h1>
+    <p>Your data, your connection.</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Buy Data</h2>
+      <p>Choose your network and enter your phone number.</p>
+
+      <label for="network">Select Network</label>
+      <select id="network">
+        <option value="">Choose network</option>
+        <option>MTN</option>
+        <option>Airtel</option>
+        <option>Glo</option>
+        <option>9mobile</option>
+      </select>
+
+      <label for="phone">Phone Number</label>
+      <input id="phone" type="tel"
+        placeholder="08012345678"
+        maxlength="11">
+
+      <label for="plan">Select Data Plan</label>
+      <select id="plan">
+        <option value="">Choose data plan</option>
+        <option>500MB</option>
+        <option>1GB</option>
+        <option>2GB</option>
+        <option>5GB</option>
+        <option>10GB</option>
+      </select>
+
+      <button onclick="buyData()">Continue</button>
+      <p id="message"></p>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 RAY DATA. All rights reserved.
+  </footer>
+
+  <script>
+    function buyData() {
+      const network = document.getElementById("network").value;
+      const phone = document.getElementById("phone").value;
+      const plan = document.getElementById("plan").value;
+      const message = document.getElementById("message");
+
+      if (!network || !plan || !/^0[789][01]\d{8}$/.test(phone)) {
+        message.textContent = "Please enter a valid phone number and select your network and plan.";
+        return;
+      }
+
+      message.textContent =
+        "Your selection: " + network + " / " + plan +
+        " / " + phone + ". This is a demo; no purchase has been made.";
+    }
+  </script>
+</body>
+</html>
