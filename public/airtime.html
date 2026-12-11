@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy Airtime | RAY DATA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f3;
+      font-family: Arial, sans-serif;
+      color: #183528;
+    }
+    .container {
+      max-width: 430px;
+      margin: 30px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 5px 20px #00000012;
+    }
+    .brand {
+      text-align: center;
+      color: #087b45;
+      font-size: 25px;
+      font-weight: bold;
+    }
+    .subtitle {
+      text-align: center;
+      color: #777;
+      margin-bottom: 25px;
+    }
+    h2 { text-align: center; }
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      border: 1px solid #d5ded8;
+      border-radius: 9px;
+      font-size: 16px;
+      background: white;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 25px;
+      background: #087b45;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .notice {
+      background: #fff5dc;
+      color: #76520a;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 20px;
+      line-height: 1.5;
+    }
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      color: #087b45;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand">RAY DATA</div>
+    <p class="subtitle">Fast, simple and reliable services</p>
+
+    <h2>📱 Buy Airtime</h2>
+    <p>Enter your details below.</p>
+
+    <form id="airtimeForm">
+      <label for="network">Select Network</label>
+      <select id="network" required>
+        <option value="">Choose network</option>
+        <option value="MTN">MTN</option>
+        <option value="Airtel">Airtel</option>
+        <option value="Glo">Glo</option>
+        <option value="9mobile">9mobile</option>
+      </select>
+
+      <label for="phone">Phone Number</label>
+      <input id="phone" type="tel"
+        placeholder="08012345678"
+        pattern="0[789][01][0-9]{8}"
+        maxlength="11" required>
+
+      <label for="amount">Amount (₦)</label>
+      <input id="amount" type="number"
+        placeholder="Enter amount"
+        min="50" max="50000" required>
+
+      <button type="submit">Continue</button>
+    </form>
+
+    <div class="notice">
+      DEMO MODE: This page does not purchase airtime,
+      deduct money, or process payments.
+    </div>
+
+    <a class="back" href="dashboard.html">← Back to Dashboard</a>
+  </div>
+
+  <script>
+    document.getElementById("airtimeForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const network = document.getElementById("network").value;
+      const phone = document.getElementById("phone").value;
+      const amount = Number(document.getElementById("amount").value);
+
+      if (!network || !/^0[789][01][0-9]{8}$/.test(phone) ||
+          !Number.isInteger(amount) || amount < 50 || amount > 50000) {
+        alert("Please check your network, phone number and amount.");
+        return;
+      }
+
+      alert(
+        "RAY DATA AIRTIME DEMO\n\n" +
+        "Network: " + network +
+        "\nPhone: " + phone +
+        "\nAmount: ₦" + amount.toLocaleString("en-NG") +
+        "\n\nNo airtime was purchased and no money was deducted."
+      );
+    });
+  </script>
+</body>
+</html>
