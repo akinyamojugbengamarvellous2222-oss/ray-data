@@ -20,7 +20,6 @@
       text-align: center;
     }
     header h1 { margin: 0; font-size: 30px; }
-    header p { margin-bottom: 0; }
     main {
       max-width: 520px;
       margin: 25px auto;
@@ -65,196 +64,68 @@
   </style>
 </head>
 <body>
-  <header>
-    <h1>RAY DATA</h1>
-    <p>Your data, your connection.</p>
-  </header>
 
-  <main>
-    <div class="card">
-      <h2>Buy Data</h2>
-      <p>Choose your network and enter your phone number.</p>
+<header>
+  <h1>RAY DATA</h1>
+  <p>Your data, your connection.</p>
+</header>
 
-      <label for="network">Select Network</label>
-      <select id="network">
-        <option value="">Choose network</option>
-        <option>MTN</option>
-        <option>Airtel</option>
-        <option>Glo</option>
-        <option>9mobile</option>
-      </select>
+<main>
+  <div class="card">
+    <h2>Buy Data</h2>
+    <p>Choose your network and enter your phone number.</p>
 
-      <label for="phone">Phone Number</label>
-      <input id="phone" type="tel"
-        placeholder="08012345678"
-        maxlength="11">
+    <label for="network">Select Network</label>
+    <select id="network">
+      <option value="">Choose network</option>
+      <option value="MTN">MTN</option>
+      <option value="Airtel">Airtel</option>
+      <option value="Glo">Glo</option>
+      <option value="9mobile">9mobile</option>
+    </select>
 
-      <label for="plan">Select Data Plan</label>
-      <select id="plan">
-        <option value="">Choose data plan</option>
-        <option>500MB</option>
-        <option>1GB</option>
-        <option>2GB</option>
-        <option>5GB</option>
-        <option>10GB</option>
-      </select>
+    <label for="phone">Phone Number</label>
+    <input id="phone" type="tel"
+      placeholder="08012345678" maxlength="11">
 
-      <button onclick="buyData()">Continue</button>
-      <p id="message"></p>
-    </div>
-  </main>
+    <label for="plan">Select Data Plan</label>
+    <select id="plan">
+      <option value="">Choose data plan</option>
+      <option value="500MB">500MB</option>
+      <option value="1GB">1GB</option>
+      <option value="2GB">2GB</option>
+      <option value="5GB">5GB</option>
+      <option value="10GB">10GB</option>
+    </select>
 
-  <footer>
-    © 2026 RAY DATA. All rights reserved.
-  </footer>
-
-   <footer>
-    © 2026 RAY DATA. All rights reserved.
-<footer>
-    © 2026 RAY DATA. All rights reserved.
-  </footer>
-
-   <footer>
-    © 2026 RAY DATA. All rights reserved.
-  </footer>
-
-<script>
-<script>
-  function buyData() {
-    const network = document.getElementById("network").value;
-    const phone = document.getElementById("phone").value;
-    const plan = document.getElementById("plan").value;
-    const message = document.getElementById("message");
-
-    if (!network || !plan || !/^0[789][01]\d{8}$/.test(phone)) {
-      message.textContent =
-        "Please enter a valid phone number and select your network and plan.";
-      return;
-    }
-
-    message.textContent =
-      "Your selection: " + network + " / " + plan +
-      " / " + phone +
-      ". This is a demo; no purchase has been made.";
-  }
-</script>
+    <button onclick="buyData()">Continue</button>
+    <p id="message"></p>
+  </div>
+</main>
 
 <footer>
   © 2026 RAY DATA. All rights reserved.
 </footer>
 
 <script>
-  function buyData() {
-    const network = document.getElementById("network").value;
-    const phone = document.getElementById("phone").value;
-    const plan = document.getElementById("plan").value;
-    const message = document.getElementById("message");
+function buyData() {
+  const network = document.getElementById("network").value;
+  const phone = document.getElementById("phone").value.trim();
+  const plan = document.getElementById("plan").value;
+  const message = document.getElementById("message");
 
-    if (!network || !plan || !/^0[789][01]\d{8}$/.test(phone)) {
-      message.textContent =
-        "Please enter a valid phone number and select your network and plan.";
-      return;
-    }
-
+  if (!network || !plan || !/^0[789][01]\d{8}$/.test(phone)) {
     message.textContent =
-      "Your selection: " + network + " / " + plan +
-      " / " + phone +
-      ". This is a demo; no purchase has been made.";
+      "Please enter a valid phone number and select your network and plan.";
+    return;
   }
+
+  message.textContent =
+    "Your selection: " + network + " / " + plan +
+    " / " + phone +
+    ". This is a demo; no purchase has been made.";
+}
 </script>
 
-<footer>
-  © 2026 RAY DATA. All rights reserved.
-</footer>
-
-<script>
-  function buyData() {
-    const network = document.getElementById("network").value;
-    const phone = document.getElementById("phone").value;
-    const plan = document.getElementById("plan").value;
-    const message = document.getElementById("message");
-
-    if (!network || !plan || !/^0[789][01]\d{8}$/.test(phone)) {
-      message.textContent =
-        "Please enter a valid phone number and select your network and plan.";
-      return;
-    }
-
-    message.textContent =
-      "Your selection: " + network + " / " + plan +
-      " / " + phone +
-      ". This is a demo; no purchase has been made.";
-  }
-</script>
-
-<footer>
-  © 2026 RAY DATA. All rights reserved.
-</footer>
-
-<script>
-  function buyData() {
-    const network = document.getElementById("network").value;
-    const phone = document.getElementById("phone").value;
-    const plan = document.getElementById("plan").value;
-    const message = document.getElementById("message");
-
-    if (!network || !plan || !/^0[789][01]\d{8}$/.test(phone)) {
-      message.textContent =
-        "Please enter a valid phone number and select your network and plan.";
-      return;
-    }
-
-    message.textContent =
-      "Your selection: " + network + " / " + plan +
-      " / " + phone +
-      ". This is a demo; no purchase has been made.";
-  }
-</script>
-<footer>
-  © 2026 RAY DATA. All rights reserved.
-</footer>
-
-<script>
-  function buyData() {
-    const network = document.getElementById("network").value;
-    const phone = document.getElementById("phone").value;
-    const plan = document.getElementById("plan").value;
-    const message = document.getElementById("message");
-
-    if (!network || !plan || !/^0[789][01]\d{8}$/.test(phone)) {
-      message.textContent =
-        "Please enter a valid phone number and select your network and plan.";
-      return;
-    }
-
-    message.textContent =
-      "Your selection: " + network + " / " + plan +
-      " / " + phone +
-      ". This is a demo; no purchase has been made.";
-  }
-</script>
-<footer>
-  © 2026 RAY DATA. All rights reserved.
-</footer>
-
-<script>
-  function buyData() {
-    const network = document.getElementById("network").value;
-    const phone = document.getElementById("phone").value;
-    const plan = document.getElementById("plan").value;
-    const message = document.getElementById("message");
-
-    if (!network || !plan || !/^0[789][01]\d{8}$/.test(phone)) {
-      message.textContent =
-        "Please enter a valid phone number and select your network and plan.";
-      return;
-    }
-
-    message.textContent =
-      "Your selection: " + network + " / " + plan +
-      " / " + phone +
-      ". This is a demo; no purchase has been made.";
-  }
-</script>
 </body>
 </html>
