@@ -108,55 +108,8 @@
     © 2026 RAY DATA. All rights reserved.
   </footer>
 
-  <script>
-    function buyData() {
-      const network = document.getElementById("network").value;
-      const phone = document.getElementById("phone").value;
-      const plan = document.getElementById("plan").value;
-      const message = document.getElementById("message");
-
-      if (!network || !plan || !/^0[789][01]\d{8}$/.test(phone)) {
-        message.textContent = "Please enter a valid phone number and select your network and plan.";
-        return;
-      }
-
-      message.textContent =
-        "Your selection: " + network + " / " + plan +
-        " / " + phone + ". This is a demo; no purchase has been made.";
-    }
-
+ =
 <script>
-  async function loadNetworks() {
-    const networkSelect = document.getElementById("network");
-
-    try {
-      const response = await fetch(
-        "https://ray-data-api.onrender.com/api/networks"
-      );
-
-      if (!response.ok) {
-        throw new Error("Could not load networks");
-      }
-
-      const networks = await response.json();
-
-      networkSelect.innerHTML =
-        '<option value="">Choose network</option>';
-
-      networks.forEach((network) => {
-        const option = document.createElement("option");
-        option.value = network;
-        option.textContent = network;
-        networkSelect.appendChild(option);
-      });
-
-    } catch (error) {
-      console.error("Network loading failed:", error);
-    }
-  }
-
-  loadNetworks();
-
   function buyData() {
     const network = document.getElementById("network").value;
     const phone = document.getElementById("phone").value;
@@ -175,6 +128,5 @@
       ". This is a demo; no purchase has been made.";
   }
 </script>
-
 </body>
 </html>
