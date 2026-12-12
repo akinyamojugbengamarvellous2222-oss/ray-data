@@ -1,108 +1,115 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login | RAY DATA</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  background: #eef4ff;
-  color: #172b4d;
-}
-.container {
-  max-width: 430px;
-  margin: 50px auto;
-  padding: 25px;
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 5px 25px #dce5f5;
-}
-h1 { text-align: center; color: #1264d8; }
-p { text-align: center; color: #64748b; }
-label { display: block; margin: 16px 0 7px; font-weight: bold; }
-input {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 15px;
-}
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 22px;
-  background: #1264d8;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer;
-}
-button:disabled { opacity: 0.6; }
-#message { font-size: 14px; }
-a { color: #1264d8; text-decoration: none; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | RAY DATA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #eef4ff;
+      color: #172b4d;
+    }
+    .container {
+      max-width: 430px;
+      margin: 50px auto;
+      padding: 28px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 5px 25px #dce5f5;
+    }
+    h1 { text-align: center; color: #1264d8; margin-bottom: 6px; }
+    p { text-align: center; color: #64748b; }
+    label { display: block; margin: 16px 0 7px; font-weight: bold; }
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      background: #1264d8;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    #message { font-size: 14px; margin-top: 14px; text-align: center; }
+    a { color: #1264d8; text-decoration: none; }
+  </style>
 </head>
 <body>
 
 <div class="container">
-<h1>RAY DATA</h1>
-<p>Welcome back! Login to your account.</p>
+  <h1>RAY DATA</h1>
+  <p>Welcome back! Login to your account.</p>
 
-<form id="loginForm">
-<label>Email Address</label>
-<input id="email" type="email" required placeholder="Enter your email">
+  <form id="loginForm">
+    <label>Email Address</label>
+    <input id="email" type="email" required placeholder="Enter your email">
 
-<label>Password</label>
-<input id="password" type="password" required placeholder="Enter your password">
+    <label>Password</label>
+    <input id="password" type="password" required placeholder="Enter your password">
 
-<button id="loginButton" type="submit">Login</button>
-</form>
+    <button id="loginButton" type="submit">Login</button>
+  </form>
 
-<p id="message" role="status"></p>
-<p>New customer? <a href="register.html">Create Account</a></p>
-<p><a href="/">Back to Home</a></p>
+  <p id="message" role="status"></p>
+  <p>New customer? <a href="register.html">Create Account</a></p>
+  <p><a href="/">Back to Home</a></p>
 </div>
 
 <script type="module">
-import { createClient } from
-"https://esm.sh/@supabase/supabase-js@2";
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const SUPABASE_URL = "https://gbveatathtxtzsbtatgk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_3_CO-Opsw6-rVEOoD-jZ1Q_DRUqeKAi";
+  const SUPABASE_URL = "https://gbveatathtxtzsbtatgk.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_3_CO-Opsw6-rVEOoD-jZ1Q_DRUqeKAi";
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const form = document.getElementById("loginForm");
-const message = document.getElementById("message");
-const button = document.getElementById("loginButton");
+  const form = document.getElementById("loginForm");
+  const message = document.getElementById("message");
+  const button = document.getElementById("loginButton");
 
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-  button.disabled = true;
-  message.textContent = "Checking your account...";
+    button.disabled = true;
+    message.textContent = "Checking your account...";
+    message.style.color = "#64748b";
 
-  try {
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: document.getElementById("email").value.trim(),
-      password: document.getElementById("password").value
-    });
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value
+      });
 
-    if (error) throw error;
+      if (error) throw error;
 
-    message.textContent = "Login successful! Welcome to RAY DATA.";
-  } catch (error) {
-    message.textContent = error.message;
-  } finally {
-    button.disabled = false;
-  }
-});
+      message.textContent = "Login successful! Redirecting...";
+      message.style.color = "green";
+
+      // Redirect to dashboard after successful login
+      setTimeout(() => {
+        window.location.href = "/dashboard.html";
+      }, 800);
+
+    } catch (error) {
+      message.textContent = error.message;
+      message.style.color = "red";
+      button.disabled = false;
+    }
+  });
 </script>
 
 </body>
