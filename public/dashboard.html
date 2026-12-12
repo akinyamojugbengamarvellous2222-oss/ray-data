@@ -1,222 +1,114 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard | RAY DATA</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f2f5fb;
-  color: #172b4d;
-}
-header {
-  background: #10264d;
-  color: white;
-  padding: 20px;
-}
-header h2 { margin: 0 0 8px; }
-header p { margin: 0; color: #d5e2fa; }
-.container {
-  max-width: 850px;
-  margin: auto;
-  padding: 18px;
-}
-.balance {
-  background: linear-gradient(135deg, #1264d8, #10264d);
-  color: white;
-  padding: 24px;
-  border-radius: 16px;
-  margin-top: 15px;
-}
-.balance p { margin: 0 0 10px; }
-.balance h1 { margin: 0; font-size: 30px; }
-.balance button {
-  margin-top: 15px;
-  padding: 9px 14px;
-  border: 1px solid white;
-  border-radius: 7px;
-  background: transparent;
-  color: white;
-  cursor: pointer;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
-  margin-top: 20px;
-}
-.item {
-  display: block;
-  background: white;
-  padding: 20px 12px;
-  border-radius: 12px;
-  text-align: center;
-  box-shadow: 0 2px 9px #dce5f5;
-  color: inherit;
-  text-decoration: none;
-  cursor: pointer;
-}
-.item span { font-size: 25px; }
-.item h3 { font-size: 15px; margin-bottom: 5px; }
-.item p { font-size: 12px; color: #64748b; }
-.section {
-  background: white;
-  margin-top: 20px;
-  padding: 18px;
-  border-radius: 12px;
-}
-.section h3 { margin-top: 0; }
-button.action {
-  padding: 11px 15px;
-  border: 0;
-  border-radius: 8px;
-  background: #1264d8;
-  color: white;
-  cursor: pointer;
-}
-.logout {
-  width: 100%;
-  padding: 14px;
-  margin: 20px 0;
-  border: 0;
-  border-radius: 8px;
-  background: #d92d42;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-}
-small { color: #64748b; }
-@media (max-width: 400px) {
-  .grid { grid-template-columns: 1fr 1fr; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | RAY DATA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f6ff;
+      color: #172b4d;
+      min-height: 100vh;
+    }
+    header {
+      background: #1264d8;
+      color: white;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 22px; }
+    .user-info { font-size: 14px; opacity: 0.95; }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .wallet-card {
+      background: white;
+      border-radius: 16px;
+      padding: 22px;
+      margin: 20px 0;
+      box-shadow: 0 4px 18px #dce5f5;
+      text-align: center;
+    }
+    .wallet-card h2 { font-size: 15px; color: #64748b; margin-bottom: 8px; }
+    .balance {
+      font-size: 32px;
+      font-weight: bold;
+      color: #1264d8;
+      margin: 8px 0;
+    }
+    .hide-btn {
+      background: none;
+      border: none;
+      color: #1264d8;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .service-card {
+      background: white;
+      border-radius: 14px;
+      padding: 18px 12px;
+      text-align: center;
+      box-shadow: 0 3px 12px #dce5f5;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .service-card:hover { transform: translateY(-3px); }
+    .service-card .icon { font-size: 26px; margin-bottom: 8px; }
+    .service-card h3 { font-size: 14px; margin-bottom: 4px; }
+    .service-card p { font-size: 12px; color: #64748b; }
+    .logout-btn {
+      display: block;
+      width: 100%;
+      margin-top: 30px;
+      padding: 14px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .welcome {
+      margin: 18px 0 5px;
+      font-size: 16px;
+    }
+  </style>
 </head>
 <body>
 
 <header>
-  <h2>RAY DATA</h2>
-  <p id="welcome">Welcome to your dashboard</p>
+  <h1>RAY DATA</h1>
+  <div class="user-info" id="userInfo">Loading...</div>
 </header>
 
-<main class="container">
+<div class="container">
+  <p class="welcome" id="welcomeText">Welcome back</p>
 
-  <div class="balance">
-    <p>My Wallet Balance</p>
-    <h1 id="balance">₦0.00</h1>
-    <button id="toggleBalance" type="button">Hide Balance</button>
-    <p><small style="color:white">Demo balance — not real funds</small></p>
+  <div class="wallet-card">
+    <h2>My Wallet Balance</h2>
+    <div class="balance" id="balance">₦0.00</div>
+    <button class="hide-btn" id="toggleBalance">Hide Balance</button>
+    <p style="font-size:13px; color:#94a3b8; margin-top:8px;">Demo balance — real funds coming soon</p>
   </div>
 
   <div class="grid">
-
-    <a class="item" href="airtime.html">
-      <span>📱</span>
+    <div class="service-card" onclick="alert('Airtime feature coming soon')">
+      <div class="icon">📱</div>
       <h3>Buy Airtime</h3>
       <p>All networks</p>
-    </a>
-
-    <a class="item" href="data.html">
-      <span>🌐</span>
-      <h3>Buy Data</h3>
-      <p>Affordable data plans</p>
-    </a>
-
-    <div class="item" onclick="alert('Wallet funding will be available soon!')">
-      <span>💳</span>
-      <h3>Fund Wallet</h3>
-      <p>Wallet funding</p>
     </div>
-
-    <div class="item" onclick="alert('No transactions yet!')">
-      <span>📋</span>
-      <h3>Transactions</h3>
-      <p>View your history</p>
-    </div>
-
-    <div class="item">
-      <span>🎁</span>
-      <h3>Referrals</h3>
-      <p>Referral rewards</p>
-    </div>
-
-    <div class="item">
-      <span>🔔</span>
-      <h3>Notifications</h3>
-      <p>Account updates</p>
-    </div>
-
-    <div class="item">
-      <span>👤</span>
-      <h3>My Profile</h3>
-      <p>Account details</p>
-    </div>
-
-    <div class="item">
-      <span>⚙️</span>
-      <h3>Settings</h3>
-      <p>Account preferences</p>
-    </div>
-
-  </div>
-
-  <div class="section">
-    <h3>Customer Support</h3>
-    <p>Need help with your account?</p>
-    <button class="action" type="button"
-      onclick="alert('Customer support coming soon!')">
-      Contact Support
-    </button>
-  </div>
-
-  <div class="section">
-    <h3>Recent Transactions</h3>
-    <p>No transactions yet.</p>
-  </div>
-
-  <button class="logout" id="logoutButton" type="button">Logout</button>
-
-</main>
-
-<script type="module">
-import { createClient } from
-"https://esm.sh/@supabase/supabase-js@2";
-
-const SUPABASE_URL = "https://gbveatathtxtzsbtatgk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_3_CO-Opsw6-rVEOoD-jZ1Q_DRUqeKAi";
-
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const { data: { session }, error } =
-  await supabase.auth.getSession();
-
-if (error || !session) {
-  window.location.href = "login.html";
-} else {
-  const user = session.user;
-  const name = user.user_metadata?.full_name || user.email;
-  document.getElementById("welcome").textContent =
-    "Welcome back, " + name + "!";
-}
-
-let hidden = false;
-
-document.getElementById("toggleBalance").addEventListener("click", () => {
-  hidden = !hidden;
-  document.getElementById("balance").textContent =
-    hidden ? "₦••••••" : "₦0.00";
-  document.getElementById("toggleBalance").textContent =
-    hidden ? "Show Balance" : "Hide Balance";
-});
-
-document.getElementById("logoutButton").addEventListener("click", async () => {
-  const { error } = await supabase.auth.signOut();
-  if (!error) window.location.href = "login.html";
-});
-</script>
-
-</body>
-</html>
+    <div class="service-card" onclick="alert('Data feature coming
